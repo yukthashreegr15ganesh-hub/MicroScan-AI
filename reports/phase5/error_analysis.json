@@ -1,0 +1,99 @@
+{
+  "annotation_audit": {
+    "total_files_checked": 1935,
+    "total_boxes_checked": 44741,
+    "valid_boxes": 44741,
+    "out_of_bounds": 0,
+    "zero_area": 0,
+    "invalid_class_ids": 0,
+    "splits": {
+      "train": {
+        "images": 1531,
+        "boxes": 35930,
+        "fragments": 28502,
+        "fibers": 7428
+      },
+      "val": {
+        "images": 202,
+        "boxes": 4047,
+        "fragments": 3047,
+        "fibers": 1000
+      },
+      "test": {
+        "images": 202,
+        "boxes": 4764,
+        "fragments": 3640,
+        "fibers": 1124
+      }
+    }
+  },
+  "test_error_analysis": {
+    "total_test_images": 202,
+    "total_gt_particles": 4764,
+    "total_predictions": 3634,
+    "true_positives": 1824,
+    "false_positives": 1810,
+    "false_negatives": 2940,
+    "by_class": {
+      "Fragment": {
+        "gt": 3640,
+        "pred": 3100,
+        "tp": 1518,
+        "fp": 1582,
+        "fn": 2122
+      },
+      "Fiber": {
+        "gt": 1124,
+        "pred": 534,
+        "tp": 306,
+        "fp": 228,
+        "fn": 818
+      }
+    },
+    "by_size": {
+      "small": {
+        "gt": 2554,
+        "tp": 713,
+        "fn": 1841
+      },
+      "medium": {
+        "gt": 1486,
+        "tp": 773,
+        "fn": 713
+      },
+      "large": {
+        "gt": 724,
+        "tp": 338,
+        "fn": 386
+      }
+    },
+    "by_crowding": {
+      "sparse_le_25": {
+        "images": 170,
+        "gt": 1359,
+        "tp": 605,
+        "fn": 754
+      },
+      "crowded_gt_25": {
+        "images": 32,
+        "gt": 3405,
+        "tp": 1219,
+        "fn": 2186
+      }
+    },
+    "metrics_summary": {
+      "precision_iou50": 0.5019,
+      "recall_iou50": 0.3829,
+      "f1_score_iou50": 0.4344
+    },
+    "size_recall_rates": {
+      "small_particles_lt_1024px2": 0.2792,
+      "medium_particles_1024_9216px2": 0.5202,
+      "large_particles_gt_9216px2": 0.4669
+    },
+    "crowding_recall_rates": {
+      "sparse_images_le_25": 0.4452,
+      "crowded_images_gt_25": 0.358
+    }
+  }
+}

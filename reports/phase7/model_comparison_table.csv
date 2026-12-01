@@ -1,0 +1,4 @@
+model_name,architecture,parameters_m,image_size,epochs,hardware,precision,recall,f1_score,map50,map50_95,fragment_precision,fragment_recall,fiber_precision,fiber_recall,inference_latency_ms,checkpoint_path
+Production Baseline (Phase 2.5 Champion),YOLOv8n,3.01,800,100,CPU (Baseline),0.5651,0.3481,0.4308,0.2765,0.1183,0.5249,0.3741,0.6053,0.322,53.34,C:\Users\Admin\.gemini\antigravity\scratch\MicroScan-AI\models\particle_detector\phase2_5_best.pt
+EXP-7.1: YOLOv8s Scale & Feature Enhanced,YOLOv8s,11.13,800,15,NVIDIA RTX 3050 6GB (CUDA:0),0.5855,0.4141,0.4851,0.3311,0.1523,0.535,0.4191,0.6361,0.409,143.35,D:\microscan_staging\runs\phase7\exp7_1_yolov8s_800\weights\best.pt
+EXP-7.2: YOLOv8n Multi-Scale Small-Object Tuned,YOLOv8n,3.01,800,15,NVIDIA RTX 3050 6GB (CUDA:0),0.5719,0.351,0.435,0.2812,0.1257,0.5583,0.3459,0.5855,0.356,55.09,D:\microscan_staging\runs\phase7\exp7_2_yolov8n_smallobj_800\weights\best.pt

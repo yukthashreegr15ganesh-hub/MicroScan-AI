@@ -1,0 +1,114 @@
+{
+  "Exp1_Base_640": {
+    "config": {
+      "name": "Exp1_Base_640",
+      "imgsz": 640,
+      "conf": 0.25,
+      "iou": 0.5
+    },
+    "overall": {
+      "precision": 0.6151,
+      "recall": 0.2664,
+      "f1_score": 0.3718,
+      "mAP50": 0.215,
+      "mAP50_95": 0.089
+    },
+    "per_class": {
+      "Fragment": {
+        "precision": 0.5601,
+        "recall": 0.2708,
+        "mAP50": 0.2109
+      },
+      "Fiber": {
+        "precision": 0.6701,
+        "recall": 0.262,
+        "mAP50": 0.2191
+      }
+    },
+    "latency_ms": 56.41
+  },
+  "Exp2_HighRes_1024": {
+    "config": {
+      "name": "Exp2_HighRes_1024",
+      "imgsz": 1024,
+      "conf": 0.25,
+      "iou": 0.5
+    },
+    "overall": {
+      "precision": 0.5984,
+      "recall": 0.323,
+      "f1_score": 0.4195,
+      "mAP50": 0.2606,
+      "mAP50_95": 0.1151
+    },
+    "per_class": {
+      "Fragment": {
+        "precision": 0.5455,
+        "recall": 0.362,
+        "mAP50": 0.2838
+      },
+      "Fiber": {
+        "precision": 0.6514,
+        "recall": 0.284,
+        "mAP50": 0.2375
+      }
+    },
+    "latency_ms": 132.63
+  },
+  "Exp3_OptNMS_640": {
+    "config": {
+      "name": "Exp3_OptNMS_640",
+      "imgsz": 640,
+      "conf": 0.2,
+      "iou": 0.4
+    },
+    "overall": {
+      "precision": 0.5567,
+      "recall": 0.2935,
+      "f1_score": 0.3844,
+      "mAP50": 0.2268,
+      "mAP50_95": 0.0928
+    },
+    "per_class": {
+      "Fragment": {
+        "precision": 0.5084,
+        "recall": 0.299,
+        "mAP50": 0.2218
+      },
+      "Fiber": {
+        "precision": 0.605,
+        "recall": 0.288,
+        "mAP50": 0.2318
+      }
+    },
+    "latency_ms": 52.56
+  },
+  "Exp4_OptNMS_HighRes_1024": {
+    "config": {
+      "name": "Exp4_OptNMS_HighRes_1024",
+      "imgsz": 1024,
+      "conf": 0.2,
+      "iou": 0.4
+    },
+    "overall": {
+      "precision": 0.572,
+      "recall": 0.3607,
+      "f1_score": 0.4424,
+      "mAP50": 0.2812,
+      "mAP50_95": 0.1219
+    },
+    "per_class": {
+      "Fragment": {
+        "precision": 0.5098,
+        "recall": 0.4024,
+        "mAP50": 0.3055
+      },
+      "Fiber": {
+        "precision": 0.6342,
+        "recall": 0.319,
+        "mAP50": 0.2568
+      }
+    },
+    "latency_ms": 128.97
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "model": "YOLOv8s_Champion",
+    "device": "CPU (Intel i5-13450HX)",
+    "input_resolution": "640x640",
+    "preprocess_ms": 2.25,
+    "inference_ms": 86.03,
+    "postprocess_ms": 0.5,
+    "end_to_end_ms": 111.05,
+    "std_ms": 3.88,
+    "throughput_fps": 9.0
+  },
+  {
+    "model": "YOLOv8s_Champion",
+    "device": "CPU (Intel i5-13450HX)",
+    "input_resolution": "800x800",
+    "preprocess_ms": 3.92,
+    "inference_ms": 140.38,
+    "postprocess_ms": 0.98,
+    "end_to_end_ms": 162.97,
+    "std_ms": 7.94,
+    "throughput_fps": 6.14
+  },
+  {
+    "model": "YOLOv8s_Champion",
+    "device": "CPU (Intel i5-13450HX)",
+    "input_resolution": "1024x1024",
+    "preprocess_ms": 5.47,
+    "inference_ms": 218.86,
+    "postprocess_ms": 0.66,
+    "end_to_end_ms": 244.38,
+    "std_ms": 7.69,
+    "throughput_fps": 4.09
+  },
+  {
+    "model": "YOLOv8n_Fallback",
+    "device": "CPU (Intel i5-13450HX)",
+    "input_resolution": "640x640",
+    "preprocess_ms": 1.83,
+    "inference_ms": 36.23,
+    "postprocess_ms": 0.91,
+    "end_to_end_ms": 62.46,
+    "std_ms": 5.03,
+    "throughput_fps": 16.01
+  },
+  {
+    "model": "YOLOv8n_Fallback",
+    "device": "CPU (Intel i5-13450HX)",
+    "input_resolution": "800x800",
+    "preprocess_ms": 3.25,
+    "inference_ms": 57.5,
+    "postprocess_ms": 1.01,
+    "end_to_end_ms": 79.36,
+    "std_ms": 4.95,
+    "throughput_fps": 12.6
+  },
+  {
+    "model": "YOLOv8n_Fallback",
+    "device": "CPU (Intel i5-13450HX)",
+    "input_resolution": "1024x1024",
+    "preprocess_ms": 4.45,
+    "inference_ms": 81.89,
+    "postprocess_ms": 0.88,
+    "end_to_end_ms": 119.43,
+    "std_ms": 7.71,
+    "throughput_fps": 8.37
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "model": "phase2_5_best.pt (YOLOv8n)",
+  "split": "val (202 images)",
+  "imgsz": 1024,
+  "conf": 0.2,
+  "iou": 0.4,
+  "precision": 0.5098,
+  "recall": 0.4024,
+  "mean_precision": 0.572,
+  "mean_recall": 0.3607,
+  "map50": 0.2812,
+  "map50_95": 0.1219,
+  "f1_score": 0.4424,
+  "per_class": {
+    "Fragment": {
+      "precision": 0.5098,
+      "recall": 0.4024,
+      "map50": 0.1232
+    },
+    "Fiber": {
+      "precision": 0.6342,
+      "recall": 0.319,
+      "map50": 0.1205
+    }
+  },
+  "speed_ms": {
+    "preprocess": 3.06,
+    "inference": 90.15,
+    "loss": 0.0,
+    "postprocess": 0.47
+  }
+}

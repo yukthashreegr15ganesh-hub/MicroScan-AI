@@ -1,0 +1,45 @@
+{
+  "dataset_name": "Microplastics in Sewage Dataset",
+  "doi": "10.3390/microplastics3020016",
+  "paper_title": "Microscopic Image Dataset with Segmentation and Detection Labels for Microplastic Analysis in Sewage: Enhancing Research and Environmental Monitoring",
+  "authors": "Gwanghee Lee, Jaeheon Jung, Sangjun Moon, Jihyun Jung, Kyoungson Jhang (Microplastics 2024, 3(2), 264-275)",
+  "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)",
+  "verified_archive_source": "D:\\microscan_staging\\EDAM_13_data.zip",
+  "archive_size_bytes": 2851974327,
+  "total_images_in_archive": 1935,
+  "successfully_extracted_images": 1935,
+  "image_resolution": [
+    2592,
+    1944
+  ],
+  "image_format": "JPEG / RGB 24-bit",
+  "partitions": {
+    "train": 1531,
+    "val": 202,
+    "test": 202
+  },
+  "boxes_per_partition": {
+    "train": 35930,
+    "val": 4047,
+    "test": 4764
+  },
+  "total_bounding_boxes": 44741,
+  "class_distribution": {
+    "Fragment (class_id=0)": {
+      "count": 35189,
+      "percentage": 78.65
+    },
+    "Fiber (class_id=1)": {
+      "count": 9552,
+      "percentage": 21.35
+    }
+  },
+  "duplicate_images_detected": 0,
+  "cross_split_duplicates": 0,
+  "corrupt_images": 0,
+  "empty_annotation_images": 2,
+  "invalid_bounding_boxes": 0,
+  "avg_particles_per_image": 23.12,
+  "max_particles_in_single_image": 601,
+  "min_particles_in_single_image": 0
+}

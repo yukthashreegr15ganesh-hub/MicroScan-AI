@@ -1,0 +1,24 @@
+{
+  "dataset_validation_sample": {
+    "total_images": 202,
+    "fragment_annotations": 3047,
+    "fiber_annotations": 1000,
+    "fiber_ratio_pct": 24.71
+  },
+  "fragment_morphology": {
+    "mean_aspect_ratio": 1.41,
+    "median_aspect_ratio": 1.27,
+    "max_aspect_ratio": 9.96,
+    "mean_area_px2": 2661.4,
+    "median_area_px2": 540.0,
+    "sub_1024px_pct": 65.77
+  },
+  "fiber_morphology": {
+    "mean_aspect_ratio": 2.43,
+    "median_aspect_ratio": 1.85,
+    "max_aspect_ratio": 19.27,
+    "mean_area_px2": 39044.9,
+    "median_area_px2": 10271.4,
+    "sub_1024px_pct": 11.5
+  }
+}

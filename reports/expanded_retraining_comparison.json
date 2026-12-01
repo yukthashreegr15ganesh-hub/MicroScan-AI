@@ -1,0 +1,76 @@
+[
+  {
+    "model_name": "Original ResNet18 (n=61)",
+    "best_epoch": 4,
+    "train_time_sec": 21.83,
+    "val_loss": 0.1897,
+    "val_accuracy": 1.0,
+    "val_f1": 1.0,
+    "val_roc_auc": 1.0,
+    "test_accuracy": 0.7,
+    "test_precision": 0.75,
+    "test_recall": 0.6,
+    "test_f1": 0.6667,
+    "test_roc_auc": 0.8,
+    "confusion_matrix": [
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "model_name": "ResNet18",
+    "best_epoch": 2,
+    "train_time_sec": 36.2,
+    "val_loss": 0.5705,
+    "val_accuracy": 0.7778,
+    "val_f1": 0.8,
+    "val_roc_auc": 0.8519,
+    "test_accuracy": 0.7778,
+    "test_precision": 0.6923,
+    "test_recall": 1.0,
+    "test_f1": 0.8182,
+    "test_roc_auc": 0.963,
+    "confusion_matrix": [
+      [
+        5,
+        4
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "checkpoint_path": "ml/saved_models/experiments/resnet18_expanded.pt"
+  },
+  {
+    "model_name": "EfficientNetB0",
+    "best_epoch": 11,
+    "train_time_sec": 66.75,
+    "val_loss": 0.3916,
+    "val_accuracy": 0.8333,
+    "val_f1": 0.8,
+    "val_roc_auc": 0.963,
+    "test_accuracy": 0.9444,
+    "test_precision": 0.9,
+    "test_recall": 1.0,
+    "test_f1": 0.9474,
+    "test_roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        8,
+        1
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "checkpoint_path": "ml/saved_models/experiments/efficientnetb0_expanded.pt"
+  }
+]

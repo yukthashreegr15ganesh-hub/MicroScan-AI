@@ -1,0 +1,13 @@
+{
+  "1_health_monitoring": "PASS",
+  "2_detector_info": "PASS",
+  "3_calibration_profiles": "PASS",
+  "4_efficientnet_gradcam": "PASS",
+  "5_particle_detection_uncalibrated": "PASS",
+  "6_particle_detection_calibrated": "PASS",
+  "7_session_retrieval": "PASS",
+  "8_human_verification": "PASS",
+  "9_manual_particle_recording": "PASS",
+  "10_history_endpoint": "PASS",
+  "11_dashboard_statistics": "PASS"
+}

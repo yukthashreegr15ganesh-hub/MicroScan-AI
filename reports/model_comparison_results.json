@@ -1,0 +1,102 @@
+[
+  {
+    "model_name": "CustomCNN",
+    "best_epoch": 4,
+    "train_time_sec": 26.42,
+    "val_loss": 0.6519,
+    "val_accuracy": 0.5556,
+    "val_f1": 0.0,
+    "val_roc_auc": 0.75,
+    "test_accuracy": 0.3,
+    "test_precision": 0.0,
+    "test_recall": 0.0,
+    "test_f1": 0.0,
+    "test_roc_auc": 0.48,
+    "confusion_matrix": [
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "checkpoint_path": "ml/saved_models/experiments/customcnn_checkpoint.pt"
+  },
+  {
+    "model_name": "MobileNetV2",
+    "best_epoch": 10,
+    "train_time_sec": 22.92,
+    "val_loss": 0.4089,
+    "val_accuracy": 0.8889,
+    "val_f1": 0.8571,
+    "val_roc_auc": 0.9,
+    "test_accuracy": 0.5,
+    "test_precision": 0.5,
+    "test_recall": 0.4,
+    "test_f1": 0.4444,
+    "test_roc_auc": 0.68,
+    "confusion_matrix": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "checkpoint_path": "ml/saved_models/experiments/mobilenetv2_checkpoint.pt"
+  },
+  {
+    "model_name": "ResNet18",
+    "best_epoch": 4,
+    "train_time_sec": 21.83,
+    "val_loss": 0.1897,
+    "val_accuracy": 1.0,
+    "val_f1": 1.0,
+    "val_roc_auc": 1.0,
+    "test_accuracy": 0.7,
+    "test_precision": 0.75,
+    "test_recall": 0.6,
+    "test_f1": 0.6667,
+    "test_roc_auc": 0.8,
+    "confusion_matrix": [
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "checkpoint_path": "ml/saved_models/experiments/resnet18_checkpoint.pt"
+  },
+  {
+    "model_name": "EfficientNetB0",
+    "best_epoch": 12,
+    "train_time_sec": 31.18,
+    "val_loss": 0.2816,
+    "val_accuracy": 0.8889,
+    "val_f1": 0.8571,
+    "val_roc_auc": 1.0,
+    "test_accuracy": 0.6,
+    "test_precision": 0.6667,
+    "test_recall": 0.4,
+    "test_f1": 0.5,
+    "test_roc_auc": 0.72,
+    "confusion_matrix": [
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "checkpoint_path": "ml/saved_models/experiments/efficientnetb0_checkpoint.pt"
+  }
+]

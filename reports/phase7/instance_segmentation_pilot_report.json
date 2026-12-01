@@ -1,0 +1,22 @@
+{
+  "dataset_annotation_audit": {
+    "sample_files_inspected": 50,
+    "total_annotations_audited": 512,
+    "has_polygon_masks": false,
+    "strictly_bounding_boxes": true,
+    "format_detected": "Standard YOLOv8 Bounding Box [class cx cy w h] (5 columns)",
+    "polygon_compatibility_verdict": "Existing EDAM-13 sewage dataset annotations consist solely of 2D bounding boxes. Ground-truth pixel-level segmentation masks do not exist in the dataset release."
+  },
+  "model_architecture_benchmark": {
+    "model": "YOLOv8n-seg (Nano Segmentation Head)",
+    "device": "(800, 800) on CUDA:0",
+    "inference_latency_ms": 2908.89,
+    "vram_allocated_mb": 44.49,
+    "parameters": 3409968
+  },
+  "scientific_integrity_assessment": {
+    "can_train_segmentation": false,
+    "reason": "Training YOLOv8-Seg requires polygon coordinate sequences (class x1 y1 x2 y2 ... xn yn with n >= 3 vertices). Converting bounding boxes to 4-corner pseudo-polygons (rectangles) trains the ProtoNet mask head to produce artificial rectangles rather than actual organic particle contours, which constitutes pseudo-segmentation and violates scientific integrity.",
+    "recommendation": "Retain genuine object detection (YOLOv8s) for Phase 7 production and designate instance segmentation for future work when verified polygon mask datasets become available."
+  }
+}

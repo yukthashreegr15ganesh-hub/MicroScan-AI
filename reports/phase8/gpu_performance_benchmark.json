@@ -1,0 +1,74 @@
+[
+  {
+    "model": "YOLOv8s_Champion",
+    "device": "GPU (NVIDIA RTX 3050 6GB Laptop GPU)",
+    "input_resolution": "640x640",
+    "preprocess_ms": 1.86,
+    "inference_ms": 8.6,
+    "postprocess_ms": 1.2,
+    "end_to_end_ms": 32.79,
+    "std_ms": 2.92,
+    "throughput_fps": 30.5,
+    "peak_vram_mb": 69.48
+  },
+  {
+    "model": "YOLOv8s_Champion",
+    "device": "GPU (NVIDIA RTX 3050 6GB Laptop GPU)",
+    "input_resolution": "800x800",
+    "preprocess_ms": 3.17,
+    "inference_ms": 13.23,
+    "postprocess_ms": 1.14,
+    "end_to_end_ms": 38.14,
+    "std_ms": 3.02,
+    "throughput_fps": 26.22,
+    "peak_vram_mb": 85.24
+  },
+  {
+    "model": "YOLOv8s_Champion",
+    "device": "GPU (NVIDIA RTX 3050 6GB Laptop GPU)",
+    "input_resolution": "1024x1024",
+    "preprocess_ms": 5.15,
+    "inference_ms": 18.4,
+    "postprocess_ms": 1.85,
+    "end_to_end_ms": 45.56,
+    "std_ms": 3.28,
+    "throughput_fps": 21.95,
+    "peak_vram_mb": 112.51
+  },
+  {
+    "model": "YOLOv8n_Fallback",
+    "device": "GPU (NVIDIA RTX 3050 6GB Laptop GPU)",
+    "input_resolution": "640x640",
+    "preprocess_ms": 1.72,
+    "inference_ms": 6.0,
+    "postprocess_ms": 1.05,
+    "end_to_end_ms": 29.85,
+    "std_ms": 2.64,
+    "throughput_fps": 33.5,
+    "peak_vram_mb": 69.66
+  },
+  {
+    "model": "YOLOv8n_Fallback",
+    "device": "GPU (NVIDIA RTX 3050 6GB Laptop GPU)",
+    "input_resolution": "800x800",
+    "preprocess_ms": 2.89,
+    "inference_ms": 6.35,
+    "postprocess_ms": 1.12,
+    "end_to_end_ms": 29.95,
+    "std_ms": 2.41,
+    "throughput_fps": 33.39,
+    "peak_vram_mb": 79.31
+  },
+  {
+    "model": "YOLOv8n_Fallback",
+    "device": "GPU (NVIDIA RTX 3050 6GB Laptop GPU)",
+    "input_resolution": "1024x1024",
+    "preprocess_ms": 4.79,
+    "inference_ms": 8.71,
+    "postprocess_ms": 1.26,
+    "end_to_end_ms": 34.73,
+    "std_ms": 2.33,
+    "throughput_fps": 28.79,
+    "peak_vram_mb": 93.19
+  }
+]

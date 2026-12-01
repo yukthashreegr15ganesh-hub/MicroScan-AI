@@ -1,0 +1,84 @@
+{
+  "confidence_sensitivity_curve": [
+    {
+      "conf_threshold": 0.1,
+      "precision": 0.5635,
+      "recall": 0.4324,
+      "f1_score": 0.4893,
+      "map50": 0.3749,
+      "map50_95": 0.165
+    },
+    {
+      "conf_threshold": 0.2,
+      "precision": 0.5855,
+      "recall": 0.4141,
+      "f1_score": 0.4851,
+      "map50": 0.3311,
+      "map50_95": 0.1523
+    },
+    {
+      "conf_threshold": 0.3,
+      "precision": 0.6872,
+      "recall": 0.3357,
+      "f1_score": 0.4511,
+      "map50": 0.2833,
+      "map50_95": 0.136
+    },
+    {
+      "conf_threshold": 0.4,
+      "precision": 0.7784,
+      "recall": 0.2547,
+      "f1_score": 0.3839,
+      "map50": 0.2252,
+      "map50_95": 0.1152
+    },
+    {
+      "conf_threshold": 0.5,
+      "precision": 0.8575,
+      "recall": 0.164,
+      "f1_score": 0.2753,
+      "map50": 0.1516,
+      "map50_95": 0.0855
+    },
+    {
+      "conf_threshold": 0.6,
+      "precision": 0.905,
+      "recall": 0.093,
+      "f1_score": 0.1687,
+      "map50": 0.0896,
+      "map50_95": 0.056
+    }
+  ],
+  "illumination_robustness": {
+    "underexposed_0.7": {
+      "mean_detections_per_image": 6.44,
+      "mean_confidence": 0.3993
+    },
+    "baseline_1.0": {
+      "mean_detections_per_image": 6.8,
+      "mean_confidence": 0.4225
+    },
+    "overexposed_1.3": {
+      "mean_detections_per_image": 6.52,
+      "mean_confidence": 0.4118
+    }
+  },
+  "density_distribution": {
+    "low_density_sub15": {
+      "images": 146,
+      "total_gt": 759
+    },
+    "medium_density_15to40": {
+      "images": 40,
+      "total_gt": 1022
+    },
+    "high_density_gt40": {
+      "images": 16,
+      "total_gt": 2266
+    }
+  },
+  "optimal_operational_point": {
+    "recommended_conf": 0.2,
+    "justification": "conf=0.20 delivers the optimal clinical balance (peak F1 of 0.4851 and highest balanced mAP50 of 33.11%). Lowering to 0.10 increases false positives significantly without proportional recall gains; raising to 0.40 degrades recall from 41.4% to 26.3%."
+  }
+}

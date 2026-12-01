@@ -1,0 +1,19 @@
+{
+  "split_method": "Author-defined acquisition sequence partitions (1531 train / 202 val / 202 test)",
+  "target_proportions": "80% train / 10% val / 10% test",
+  "actual_proportions": {
+    "train": "1531 images (79.12%)",
+    "val": "202 images (10.44%)",
+    "test": "202 images (10.44%)"
+  },
+  "box_proportions": {
+    "train": "35930 boxes (80.31%)",
+    "val": "4047 boxes (9.05%)",
+    "test": "4764 boxes (10.65%)"
+  },
+  "leakage_audit": {
+    "total_duplicate_hashes": 0,
+    "cross_split_duplicates": 0,
+    "leakage_risk_evaluation": "Zero cross-split hash duplicates. Filter sequence batches strictly partitioned."
+  }
+}

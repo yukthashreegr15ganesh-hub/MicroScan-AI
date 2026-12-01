@@ -1,0 +1,38 @@
+{
+  "total_records": 6000,
+  "classes": {
+    "N_Microplastics": 3000,
+    "Microplastics": 3000
+  },
+  "sites": {
+    "Valle_Bravo": 2001,
+    "Chalma": 2000,
+    "Lerma_Cienega": 1999
+  },
+  "sizes": {
+    "2040x1528": 4272,
+    "1016x760": 1728
+  },
+  "site_by_class": {
+    "Microplastics": {
+      "Chalma": 1000,
+      "Lerma_Cienega": 999,
+      "Valle_Bravo": 1001
+    },
+    "N_Microplastics": {
+      "Chalma": 1000,
+      "Lerma_Cienega": 1000,
+      "Valle_Bravo": 1000
+    }
+  },
+  "size_by_class": {
+    "Microplastics": {
+      "1016x760": 774,
+      "2040x1528": 2226
+    },
+    "N_Microplastics": {
+      "1016x760": 954,
+      "2040x1528": 2046
+    }
+  }
+}

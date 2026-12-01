@@ -1,0 +1,21 @@
+{
+  "model_name": "EfficientNetB0",
+  "checkpoint_epoch": 11,
+  "test_samples": 18,
+  "accuracy": 0.9444,
+  "precision": 0.9,
+  "recall": 1.0,
+  "f1": 0.9474,
+  "roc_auc": 1.0,
+  "confusion_matrix": [
+    [
+      8,
+      1
+    ],
+    [
+      0,
+      9
+    ]
+  ],
+  "evaluation_timestamp": "2026-11-27 20:12:07"
+}

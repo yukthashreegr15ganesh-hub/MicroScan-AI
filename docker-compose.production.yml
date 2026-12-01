@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: microscan-backend
+    restart: always
+    environment:
+      - APP_ENV=production
+      - DATABASE_URL=sqlite:////app/data/microscan.db
+      - RESULTS_STORAGE_DIR=/app/results
+      - UPLOAD_STORAGE_DIR=/app/uploads
+      - DETECTOR_CHAMPION_PATH=/app/models/detector/phase7_yolov8s_champion.pt
+      - DETECTOR_FALLBACK_PATH=/app/models/detector/phase2_5_best.pt
+      - CLASSIFIER_CHECKPOINT_PATH=/app/models/classifier/best_model.pt
+      - ALLOWED_ORIGINS=http://localhost:80,http://localhost:5173
+    volumes:
+      - microscan_db:/app/data
+      - microscan_results:/app/results
+      - microscan_uploads:/app/uploads
+      - ./models/particle_detector:/app/models/detector:ro
+      - ./ml/saved_models:/app/models/classifier:ro
+      - ./reports:/app/reports:ro
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: microscan-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  microscan_db:
+    name: microscan_persistent_database
+  microscan_results:
+    name: microscan_persistent_results
+  microscan_uploads:
+    name: microscan_persistent_uploads

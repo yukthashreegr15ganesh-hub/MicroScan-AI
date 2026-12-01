@@ -1,0 +1,417 @@
+{
+  "EXP-6.1-FULL-1024": {
+    "experiment_id": "EXP-6.1-FULL-1024",
+    "name": "Standard Resized Full-Image Baseline",
+    "config": {
+      "id": "EXP-6.1-FULL-1024",
+      "name": "Standard Resized Full-Image Baseline",
+      "type": "full",
+      "imgsz": 1024,
+      "conf": 0.2,
+      "iou": 0.4
+    },
+    "overall": {
+      "tp": 65,
+      "fp": 196,
+      "fn": 55,
+      "precision": 0.249,
+      "recall": 0.5417,
+      "f1": 0.3412
+    },
+    "per_class": {
+      "Fragment": {
+        "tp": 53,
+        "fp": 193,
+        "fn": 30,
+        "precision": 0.2154,
+        "recall": 0.6386,
+        "f1": 0.3222
+      },
+      "Fiber": {
+        "tp": 12,
+        "fp": 3,
+        "fn": 25,
+        "precision": 0.8,
+        "recall": 0.3243,
+        "f1": 0.4615
+      }
+    },
+    "by_size": {
+      "very_small": {
+        "tp": 20,
+        "fp": 30,
+        "fn": 15,
+        "precision": 0.4,
+        "recall": 0.5714,
+        "f1": 0.4706
+      },
+      "small": {
+        "tp": 23,
+        "fp": 39,
+        "fn": 17,
+        "precision": 0.371,
+        "recall": 0.575,
+        "f1": 0.451
+      },
+      "medium": {
+        "tp": 6,
+        "fp": 23,
+        "fn": 7,
+        "precision": 0.2069,
+        "recall": 0.4615,
+        "f1": 0.2857
+      },
+      "large": {
+        "tp": 16,
+        "fp": 104,
+        "fn": 16,
+        "precision": 0.1333,
+        "recall": 0.5,
+        "f1": 0.2105
+      }
+    },
+    "by_aspect_ratio": {
+      "compact": {
+        "tp": 59,
+        "fp": 191,
+        "fn": 43,
+        "precision": 0.236,
+        "recall": 0.5784,
+        "f1": 0.3352
+      },
+      "elongated": {
+        "tp": 5,
+        "fp": 4,
+        "fn": 10,
+        "precision": 0.5556,
+        "recall": 0.3333,
+        "f1": 0.4167
+      },
+      "filament": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1": 0.4
+      }
+    },
+    "computational_cost": {
+      "mean_latency_ms": 212.59,
+      "mean_tiles_per_image": 1.0,
+      "mean_duplicate_rejection_pct": 0.0
+    }
+  },
+  "EXP-6.2-TILE-1024": {
+    "experiment_id": "EXP-6.2-TILE-1024",
+    "name": "Overlapping Tiled Inference (1024x1024, 20% overlap)",
+    "config": {
+      "id": "EXP-6.2-TILE-1024",
+      "name": "Overlapping Tiled Inference (1024x1024, 20% overlap)",
+      "type": "tiled",
+      "tile_size": 1024,
+      "overlap": 0.2,
+      "conf": 0.2,
+      "global_iou": 0.45
+    },
+    "overall": {
+      "tp": 23,
+      "fp": 442,
+      "fn": 97,
+      "precision": 0.0495,
+      "recall": 0.1917,
+      "f1": 0.0786
+    },
+    "per_class": {
+      "Fragment": {
+        "tp": 22,
+        "fp": 431,
+        "fn": 61,
+        "precision": 0.0486,
+        "recall": 0.2651,
+        "f1": 0.0821
+      },
+      "Fiber": {
+        "tp": 1,
+        "fp": 11,
+        "fn": 36,
+        "precision": 0.0833,
+        "recall": 0.027,
+        "f1": 0.0408
+      }
+    },
+    "by_size": {
+      "very_small": {
+        "tp": 11,
+        "fp": 88,
+        "fn": 21,
+        "precision": 0.1111,
+        "recall": 0.3438,
+        "f1": 0.1679
+      },
+      "small": {
+        "tp": 8,
+        "fp": 98,
+        "fn": 34,
+        "precision": 0.0755,
+        "recall": 0.1905,
+        "f1": 0.1081
+      },
+      "medium": {
+        "tp": 4,
+        "fp": 235,
+        "fn": 10,
+        "precision": 0.0167,
+        "recall": 0.2857,
+        "f1": 0.0316
+      },
+      "large": {
+        "tp": 0,
+        "fp": 21,
+        "fn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "by_aspect_ratio": {
+      "compact": {
+        "tp": 22,
+        "fp": 407,
+        "fn": 79,
+        "precision": 0.0513,
+        "recall": 0.2178,
+        "f1": 0.083
+      },
+      "elongated": {
+        "tp": 0,
+        "fp": 35,
+        "fn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "filament": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5
+      }
+    },
+    "computational_cost": {
+      "mean_latency_ms": 1087.52,
+      "mean_tiles_per_image": 9.0,
+      "mean_duplicate_rejection_pct": 26.81
+    }
+  },
+  "EXP-6.3-TILE-768": {
+    "experiment_id": "EXP-6.3-TILE-768",
+    "name": "Overlapping Tiled Inference (768x768, 20% overlap)",
+    "config": {
+      "id": "EXP-6.3-TILE-768",
+      "name": "Overlapping Tiled Inference (768x768, 20% overlap)",
+      "type": "tiled",
+      "tile_size": 768,
+      "overlap": 0.2,
+      "conf": 0.2,
+      "global_iou": 0.45
+    },
+    "overall": {
+      "tp": 21,
+      "fp": 379,
+      "fn": 99,
+      "precision": 0.0525,
+      "recall": 0.175,
+      "f1": 0.0808
+    },
+    "per_class": {
+      "Fragment": {
+        "tp": 20,
+        "fp": 369,
+        "fn": 63,
+        "precision": 0.0514,
+        "recall": 0.241,
+        "f1": 0.0847
+      },
+      "Fiber": {
+        "tp": 1,
+        "fp": 10,
+        "fn": 36,
+        "precision": 0.0909,
+        "recall": 0.027,
+        "f1": 0.0417
+      }
+    },
+    "by_size": {
+      "very_small": {
+        "tp": 10,
+        "fp": 83,
+        "fn": 22,
+        "precision": 0.1075,
+        "recall": 0.3125,
+        "f1": 0.16
+      },
+      "small": {
+        "tp": 7,
+        "fp": 78,
+        "fn": 35,
+        "precision": 0.0824,
+        "recall": 0.1667,
+        "f1": 0.1102
+      },
+      "medium": {
+        "tp": 4,
+        "fp": 201,
+        "fn": 10,
+        "precision": 0.0195,
+        "recall": 0.2857,
+        "f1": 0.0365
+      },
+      "large": {
+        "tp": 0,
+        "fp": 17,
+        "fn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "by_aspect_ratio": {
+      "compact": {
+        "tp": 20,
+        "fp": 343,
+        "fn": 81,
+        "precision": 0.0551,
+        "recall": 0.198,
+        "f1": 0.0862
+      },
+      "elongated": {
+        "tp": 1,
+        "fp": 36,
+        "fn": 16,
+        "precision": 0.027,
+        "recall": 0.0588,
+        "f1": 0.037
+      },
+      "filament": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "computational_cost": {
+      "mean_latency_ms": 858.56,
+      "mean_tiles_per_image": 12.0,
+      "mean_duplicate_rejection_pct": 15.48
+    }
+  },
+  "EXP-6.4-TILE-512": {
+    "experiment_id": "EXP-6.4-TILE-512",
+    "name": "High-Density Tiled Inference (512x512, 20% overlap)",
+    "config": {
+      "id": "EXP-6.4-TILE-512",
+      "name": "High-Density Tiled Inference (512x512, 20% overlap)",
+      "type": "tiled",
+      "tile_size": 512,
+      "overlap": 0.2,
+      "conf": 0.2,
+      "global_iou": 0.45
+    },
+    "overall": {
+      "tp": 22,
+      "fp": 520,
+      "fn": 98,
+      "precision": 0.0406,
+      "recall": 0.1833,
+      "f1": 0.0665
+    },
+    "per_class": {
+      "Fragment": {
+        "tp": 22,
+        "fp": 487,
+        "fn": 61,
+        "precision": 0.0432,
+        "recall": 0.2651,
+        "f1": 0.0743
+      },
+      "Fiber": {
+        "tp": 0,
+        "fp": 33,
+        "fn": 37,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "by_size": {
+      "very_small": {
+        "tp": 13,
+        "fp": 104,
+        "fn": 19,
+        "precision": 0.1111,
+        "recall": 0.4062,
+        "f1": 0.1745
+      },
+      "small": {
+        "tp": 7,
+        "fp": 113,
+        "fn": 36,
+        "precision": 0.0583,
+        "recall": 0.1628,
+        "f1": 0.0859
+      },
+      "medium": {
+        "tp": 2,
+        "fp": 280,
+        "fn": 11,
+        "precision": 0.0071,
+        "recall": 0.1538,
+        "f1": 0.0136
+      },
+      "large": {
+        "tp": 0,
+        "fp": 23,
+        "fn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "by_aspect_ratio": {
+      "compact": {
+        "tp": 22,
+        "fp": 466,
+        "fn": 79,
+        "precision": 0.0451,
+        "recall": 0.2178,
+        "f1": 0.0747
+      },
+      "elongated": {
+        "tp": 0,
+        "fp": 53,
+        "fn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "filament": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "computational_cost": {
+      "mean_latency_ms": 1405.55,
+      "mean_tiles_per_image": 35.0,
+      "mean_duplicate_rejection_pct": 19.15
+    }
+  }
+}

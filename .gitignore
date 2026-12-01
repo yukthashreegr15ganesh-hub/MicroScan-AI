@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.env.local
+venv/
+env/
+ENV/
+.ultralytics/
+
+# Local Runtime State & Databases
+*.sqlite3
+*.db
+backend/database/*.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/results/*
+!backend/results/.gitkeep
+
+# Node / React
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# Large Datasets & Raw Archives (Download via external Zenodo / EDAM-13 links)
+ml/dataset/raw/*
+ml/dataset/processed/*
+data/microplastics_sewage/
+runs/
+*.zip
+*.tar.gz
+
+# Model Checkpoints (Manage via Git LFS or Release Artifacts — see README.md)
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

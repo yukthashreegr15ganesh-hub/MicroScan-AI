@@ -1,0 +1,49 @@
+{
+  "evaluation_split": "Held-out Test Partition (202 images, 4,764 ground-truth particles)",
+  "configuration": {
+    "model": "YOLOv8n (Pretrained on COCO, fine-tuned on Sewage dataset)",
+    "input_resolution": [
+      1024,
+      1024
+    ],
+    "confidence_threshold": 0.2,
+    "nms_iou_threshold": 0.4
+  },
+  "baseline_comparison": {
+    "phase2_baseline": {
+      "precision": 0.3928,
+      "recall": 0.2935,
+      "f1_score": 0.336,
+      "mAP50": 0.2424,
+      "mAP50_95": 0.096,
+      "latency_ms": 45.06
+    },
+    "phase2_5_improved": {
+      "precision": 0.5313,
+      "recall": 0.3489,
+      "f1_score": 0.4212,
+      "mAP50": 0.2595,
+      "mAP50_95": 0.1089,
+      "latency_ms": 137.3
+    },
+    "relative_gains": {
+      "recall_gain_pct": 18.89,
+      "mAP50_gain_pct": 7.03,
+      "f1_gain_pct": 25.37
+    }
+  },
+  "per_class_test_metrics": {
+    "Fragment": {
+      "precision": 0.4922,
+      "recall": 0.4168,
+      "mAP50": 0.3026,
+      "mAP50_95": 0.1172
+    },
+    "Fiber": {
+      "precision": 0.5704,
+      "recall": 0.2811,
+      "mAP50": 0.2163,
+      "mAP50_95": 0.1006
+    }
+  }
+}

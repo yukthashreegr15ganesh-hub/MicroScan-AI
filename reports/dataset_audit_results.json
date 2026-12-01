@@ -1,0 +1,13 @@
+{
+  "raw_counts": {
+    "CLASE_0": 31,
+    "CLASE_1": 30
+  },
+  "exact_duplicates": [],
+  "perceptual_duplicates": [],
+  "split_overlaps": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+  }
+}

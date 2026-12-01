@@ -1,0 +1,104 @@
+{
+  "phase": "Phase 5: Scientific Validation, Reliability & Measurement Integrity",
+  "project": "MicroScan AI",
+  "audit_timestamp": "2026-11-28T12:12:00Z",
+  "checkpoint_verification": {
+    "active_checkpoint": "models/particle_detector/best_particle_detector.pt",
+    "archived_checkpoint": "models/particle_detector/phase2_5_best.pt",
+    "sha256": "3aee5c508d2356ec8fb504c9f4da33e94dca9a664f3047597b9b88c9cfb58cd1",
+    "file_size_bytes": 6234083,
+    "byte_match_verified": true,
+    "model_backbone": "Ultralytics YOLOv8n",
+    "architecture_parameters": 3006038,
+    "layers": 72,
+    "training_resolution": 640,
+    "inference_resolution": 1024
+  },
+  "dataset_audit": {
+    "total_images": 1935,
+    "total_annotations": 44741,
+    "valid_boxes": 44741,
+    "zero_area_boxes": 0,
+    "out_of_bounds_boxes": 0,
+    "class_counts": {
+      "Fragment": 35189,
+      "Fiber": 9552
+    },
+    "split_counts": {
+      "train": {"images": 1531, "boxes": 35930},
+      "val": {"images": 202, "boxes": 4047},
+      "test": {"images": 202, "boxes": 4764}
+    },
+    "duplicate_hashes": 0
+  },
+  "test_metrics_recalculation": {
+    "evaluation_split": "Held-Out Test Set (202 images, 4,764 ground-truth particles)",
+    "status": "VERIFIED_EXACT_MATCH",
+    "yolo_metrics": {
+      "precision": 0.5313,
+      "recall": 0.3489,
+      "f1_score": 0.4212,
+      "map50": 0.2595,
+      "map50_95": 0.1089
+    },
+    "direct_matching_iou50": {
+      "ground_truth_instances": 4764,
+      "model_predictions": 3634,
+      "true_positives": 1824,
+      "false_positives": 1810,
+      "false_negatives_missed": 2940,
+      "direct_precision": 0.5019,
+      "direct_recall": 0.3829,
+      "direct_f1": 0.4344
+    },
+    "error_breakdowns": {
+      "small_particles_lt_1024px2_recall": 0.2792,
+      "medium_particles_recall": 0.5202,
+      "large_particles_gt_9216px2_recall": 0.4669,
+      "sparse_images_recall": 0.4452,
+      "crowded_images_recall": 0.3580,
+      "fragment_recall": 0.4170,
+      "fiber_recall": 0.2722
+    }
+  },
+  "independent_validation_status": {
+    "readiness": "NOT_READY_FOR_CLAIMED_INDEPENDENT_GENERALIZATION",
+    "prior_exposure": "Test set was used during Phase 2 benchmarking and Phase 2.5 selection.",
+    "sequence_interleaving_risk": "Images are tightly interleaved frames (e.g. 00002 train, 00003 test, 00004 train).",
+    "site_grouping_metadata": "NOT_AVAILABLE in public release (unmitigated correlation risk)."
+  },
+  "calibration_protocol": {
+    "status": "FORMALIZED_SOP",
+    "formula": "S = D_known_um / P_measured_px",
+    "default_factor_policy": "NO_UNIVERSAL_DEFAULT (must be derived per objective)",
+    "profiles_implemented": true
+  },
+  "measurement_integrity": {
+    "bounding_box_area_vs_true_area": "OVERESTIMATES true particle area by 20% to 1000% (rectangular envelope).",
+    "concentration_per_litre_claim": "STRICTLY_DISALLOWED (requires certified volume and digestion recovery).",
+    "polymer_identification_claim": "STRICTLY_DISALLOWED (requires micro-FTIR or micro-Raman spectroscopy)."
+  },
+  "human_verification_layer": {
+    "status": "IMPLEMENTED_AND_TESTED",
+    "immutable_ai_predictions": true,
+    "decisions_supported": ["accepted", "rejected", "needs_review"],
+    "manual_particle_additions": true,
+    "database_separated": true
+  },
+  "automated_tests_summary": {
+    "total_tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "test_suites": [
+      {"suite": "test_particle_detector_api.py", "tests": 16, "passed": 16},
+      {"suite": "test_phase5_scientific_integrity.py", "tests": 12, "passed": 12}
+    ],
+    "frontend_build": {
+      "tool": "vite v6.4.6",
+      "status": "PASSED",
+      "exit_code": 0,
+      "modules_transformed": 1652,
+      "build_duration_sec": 3.22
+    }
+  }
+}

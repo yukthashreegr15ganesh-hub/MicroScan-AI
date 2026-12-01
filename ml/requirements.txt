@@ -1,0 +1,17 @@
+# Machine Learning Training & Evaluation Dependencies (Phases 1-8)
+# Note: For GPU training on CUDA 12.1, install PyTorch CUDA wheels first:
+# pip install torch==2.3.1+cu121 torchvision==0.18.1+cu121 --extra-index-url https://download.pytorch.org/whl/cu121
+
+torch>=2.3.0
+torchvision>=0.18.0
+ultralytics>=8.2.0
+numpy<2.0.0
+opencv-python>=4.8.0
+pillow>=11.0.0
+scipy>=1.11.0
+scikit-learn>=1.5.0
+matplotlib>=3.9.0
+pandas>=2.1.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+requests>=2.31.0
