@@ -1,4 +1,4 @@
-# Production Dockerfile for MicroScan AI FastAPI Backend
+# Production Dockerfile for MicroScan AI FastAPI Backend (CPU-Optimized Inference)
 FROM python:3.10-slim
 
 # Prevent Python from writing .pyc files and enable unbuffered logging
@@ -6,26 +6,40 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV YOLO_CONFIG_DIR=/tmp/.ultralytics
 
-# Install system dependencies for OpenCV and health checks
+# Install minimal system dependencies for OpenCV headless and container health checks
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1 \
     libglib2.0-0 \
+    libgl1 \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# Create necessary persistent, mount, and cache directories
+# Create necessary persistent, read-only model mount, and cache directories
 RUN mkdir -p /app/data /app/results /app/uploads /app/models/detector /app/models/classifier /app/reports /tmp/.ultralytics
 
-# Install Python dependencies
+# Copy dependency manifest first for Docker layer caching
 COPY backend/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r /app/requirements.txt
 
-# Copy application and ML inference source code
+# 1) Install CPU-only PyTorch & TorchVision first (avoids ~8 GB NVIDIA CUDA runtime wheels)
+# 2) Install remaining API & Ultralytics inference dependencies
+# 3) Deduplicate GUI opencv-python pulled transitively by ultralytics so only opencv-python-headless remains
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir \
+        torch==2.3.1 \
+        torchvision==0.18.1 \
+        --index-url https://download.pytorch.org/whl/cpu && \
+    pip install --no-cache-dir \
+        --extra-index-url https://download.pytorch.org/whl/cpu \
+        -r /app/requirements.txt && \
+    pip uninstall -y opencv-python || true && \
+    pip install --no-cache-dir --force-reinstall --no-deps "opencv-python-headless>=4.8.0"
+
+# Copy strictly required backend & ML inference source files (zero weights/datasets/tests)
 COPY backend/app /app/backend/app
-COPY ml /app/ml
+COPY ml/inference /app/ml/inference
+COPY ml/training/__init__.py /app/ml/training/__init__.py
+COPY ml/training/models.py /app/ml/training/models.py
 
 # Expose standard FastAPI port
 EXPOSE 8000

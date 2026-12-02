@@ -1,19 +1,49 @@
+# Version control & environment files
 .git
-__pycache__/
-*.pyc
-*.pyo
+.gitignore
+.dockerignore
 .env
-venv/
-env/
-node_modules/
-dist/
+.env.*
+
+# Virtual environments & caches
+**/venv
+**/env
+**/ENV
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.ultralytics/
+
+# Frontend workspace & build outputs
+**/node_modules
+**/dist
+**/.vite
+frontend/
+
+# Non-runtime directories & training artifacts
 data/
 runs/
 notebooks/
+scripts/
+docs/
+reports/
 backend/database/
 backend/results/
 backend/uploads/
 ml/dataset/
+ml/saved_models/
+ml/preprocessing/
+ml/evaluation/
+ml/training/dataset.py
+ml/training/experiment_runner.py
+ml/training/retrain_expanded.py
+ml/training/train.py
 models/
-reports/
-.ultralytics/
+
+# Model weights (mounted read-only at runtime via docker-compose)
+*.pt
+*.pth
+*.h5
+*.onnx
+*.zip
+*.tar.gz

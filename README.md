@@ -110,14 +110,36 @@ MicroScan AI uses two peer-reviewed open datasets, **never bundled raw in Git** 
 
 ## 7. Model Information, Checkpoints & Licensing
 
-### Checkpoint Handling for GitHub
-Large `.pt` weight files are excluded in `.gitignore` (`*.pt`) to keep repository clone sizes small. Distribute trained checkpoints via **GitHub Releases** or **Git LFS**:
+### Download Production Weights (GitHub Release `v1.0.0`)
+Large `.pt` checkpoints (`42.99 MB` combined across the 3 production weights) are excluded from Git commits via `.gitignore` (`*.pt`) and packaged for distribution under **GitHub Releases (`v1.0.0`)**:
+- **Release URL:** `https://github.com/yukthashreegr15ganesh-hub/MicroScan-AI/releases/tag/v1.0.0`
 
-| Role | Filename | Architecture | Parameters | SHA-256 |
-| :--- | :--- | :--- | :---: | :--- |
-| **Active Detector (Champion)** | `models/particle_detector/phase7_yolov8s_champion.pt` | Ultralytics YOLOv8s | 11.13 M | `F831C5AB793A540F804D572A7CBC558C980F150987E14D9EA6135E69AE686147` |
-| **Detector Fallback** | `models/particle_detector/phase2_5_best.pt` | Ultralytics YOLOv8n | 3.01 M | `3AEE5C508D2356EC8FB504C9F4DA33E94DCA9A664F3047597B9B88C9CFB58CD1` |
-| **Whole-Slide Classifier** | `ml/saved_models/best_model.pt` | EfficientNet-B0 | ~4.0 M | `2D114C261F9EC8AA8110E18B9BCADB1663B208BC152A88E9571C8EEA33F0E3F1` |
+**Automated Download & SHA-256 Verification (Windows PowerShell):**
+```powershell
+# Run from MicroScan-AI root (downloads missing checkpoints and verifies SHA-256):
+powershell -ExecutionPolicy Bypass -File scripts\download_models.ps1
+
+# Verify existing local checkpoints offline:
+powershell -ExecutionPolicy Bypass -File scripts\download_models.ps1 -VerifyOnly
+```
+
+**Expected Model Directory Structure:**
+```text
+MicroScan-AI/
+├── models/
+│   └── particle_detector/
+│       ├── phase7_yolov8s_champion.pt   # YOLOv8s Champion (21.48 MB)
+│       └── phase2_5_best.pt             # YOLOv8n Fallback (5.95 MB)
+└── ml/
+    └── saved_models/
+        └── best_model.pt                # EfficientNet-B0 Classifier (15.56 MB)
+```
+
+| Role | Filename | Architecture | Parameters | Size | SHA-256 |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **Active Detector (Champion)** | `models/particle_detector/phase7_yolov8s_champion.pt` | Ultralytics YOLOv8s | 11.13 M | 21.48 MB | `F831C5AB793A540F804D572A7CBC558C980F150987E14D9EA6135E69AE686147` |
+| **Detector Fallback** | `models/particle_detector/phase2_5_best.pt` | Ultralytics YOLOv8n | 3.01 M | 5.95 MB | `3AEE5C508D2356EC8FB504C9F4DA33E94DCA9A664F3047597B9B88C9CFB58CD1` |
+| **Whole-Slide Classifier** | `ml/saved_models/best_model.pt` | EfficientNet-B0 | 4.01 M | 15.56 MB | `2D114C261F9EC8AA8110E18B9BCADB1663B208BC152A88E9571C8EEA33F0E3F1` |
 
 ### Licensing Summary
 - **Application Code:** Academic / Research Open Source (verify repository `LICENSE` selection before distribution).
@@ -178,11 +200,17 @@ powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1
 ```
 
 ### Containerized Production Stack (Docker Compose)
-> Requires an active Docker Engine daemon and downloaded `.pt` checkpoints under `models/particle_detector/` and `ml/saved_models/`.
-```bash
+> Download the model weights first so Docker mounts find all 3 checkpoints in `models/particle_detector/` and `ml/saved_models/`.
+```powershell
+# 1. Fetch & verify model checkpoints from GitHub Release v1.0.0
+powershell -ExecutionPolicy Bypass -File scripts\download_models.ps1
+
+# 2. Validate compose configuration and start production containers
 docker compose -f docker-compose.production.yml config
-docker compose -f docker-compose.production.yml up --build -d
+docker compose -f docker-compose.production.yml up -d
 ```
+- **Containerized Web UI (Nginx):** `http://localhost/`
+- **Containerized Backend API Docs:** `http://localhost:8000/docs`
 
 ---
 
