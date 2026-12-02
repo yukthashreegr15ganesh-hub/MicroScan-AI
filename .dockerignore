@@ -24,7 +24,8 @@ frontend/
 data/
 runs/
 notebooks/
-scripts/
+scripts/*
+!scripts/cleanup_storage.py
 docs/
 reports/
 backend/database/

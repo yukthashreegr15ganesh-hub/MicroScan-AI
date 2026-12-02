@@ -1,0 +1,38 @@
+# Optional HTTPS Reverse Proxy Overlay for Public Cloud Deployment (e.g., OCI A1.Flex)
+# Usage:
+#   docker compose -f docker-compose.production.yml -f docker-compose.https.yml up -d
+# Ensure DOMAIN_NAME is configured in .env and ports 80/443 are open in Cloud Security Lists & host firewall.
+
+services:
+  frontend:
+    # Clear direct host port 80 binding so Caddy owns public ports 80 and 443
+    ports: !reset []
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: microscan-caddy
+    restart: unless-stopped
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  caddy_data:
+    name: microscan_caddy_data
+  caddy_config:
+    name: microscan_caddy_config

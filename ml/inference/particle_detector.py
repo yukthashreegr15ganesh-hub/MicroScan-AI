@@ -11,8 +11,11 @@ import cv2
 import numpy as np
 from PIL import Image
 
-# Ensure custom ultralytics configuration directory to avoid roaming permissions
-os.environ['YOLO_CONFIG_DIR'] = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".ultralytics"))
+# Ensure custom ultralytics configuration directory without overriding container/env settings
+os.environ.setdefault(
+    'YOLO_CONFIG_DIR',
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".ultralytics"))
+)
 
 try:
     from ultralytics import YOLO

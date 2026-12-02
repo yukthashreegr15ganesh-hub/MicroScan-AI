@@ -1,0 +1,33 @@
+# MicroScan AI - Caddy v2 HTTPS Reverse Proxy Configuration
+# Usage: Set DOMAIN_NAME in .env (e.g. DOMAIN_NAME=microscan.example.com)
+# Caddy automatically provisions Let's Encrypt TLS certificates and redirects HTTP -> HTTPS.
+
+{
+	# Optional ACME email for TLS certificate renewal alerts:
+	# email {$ACME_EMAIL:admin@example.com}
+}
+
+{$DOMAIN_NAME:localhost} {
+	encode gzip zstd
+
+	request_body {
+		max_size 50MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Route all traffic through frontend Nginx (preserves API rate limiting and SPA routing)
+	reverse_proxy frontend:80 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

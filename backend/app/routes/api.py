@@ -18,6 +18,7 @@ from backend.app.schemas.analysis import (
     HumanReviewDecisionRequest, ManualParticleAddRequest, SessionVerificationSummaryResponse
 )
 from backend.app.services.analyzer import AnalyzerService
+from backend.app.security import verify_write_access, is_auth_enabled
 from ml.inference.particle_detector import MicroplasticParticleDetector
 
 router = APIRouter()
@@ -36,13 +37,15 @@ def health_check():
         "detector_model": particle_detector.model_name,
         "particle_detector_status": "experimental",
         "model_loaded": analyzer_service.predictor.model is not None,
-        "model_name": analyzer_service.predictor.model_name
+        "model_name": analyzer_service.predictor.model_name,
+        "auth_required": is_auth_enabled()
     }
 
 @router.post("/analyze", response_model=AnalysisResponse)
 async def analyze_image(
     file: UploadFile = File(...),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _: None = Depends(verify_write_access)
 ):
     # Validate extension
     allowed_exts = {".tif", ".tiff", ".png", ".jpg", ".jpeg"}
@@ -183,6 +186,7 @@ async def detect_particles(
     calibration_unit: Optional[str] = Query("um", description="Physical measurement unit (default: um)"),
     calibration_profile: Optional[str] = Query(None, description="Active calibration profile name"),
     render_annotation: Optional[bool] = Query(True, description="Generate annotated visualization overlay"),
+    _: None = Depends(verify_write_access),
     db: Session = Depends(get_db)
 ):
     """
@@ -339,7 +343,11 @@ def get_calibration_profiles(db: Session = Depends(get_db)):
     ]
 
 @router.post("/calibration/profiles", response_model=CalibrationProfileResponse)
-def create_calibration_profile(profile: CalibrationProfileCreate, db: Session = Depends(get_db)):
+def create_calibration_profile(
+    profile: CalibrationProfileCreate,
+    _: None = Depends(verify_write_access),
+    db: Session = Depends(get_db)
+):
     """
     Saves a new microscope calibration profile with objective magnification separation.
     """
@@ -412,6 +420,7 @@ def get_detection_session(session_id: str, db: Session = Depends(get_db)):
 def submit_human_review_decision(
     session_id: str,
     req: HumanReviewDecisionRequest,
+    _: None = Depends(verify_write_access),
     db: Session = Depends(get_db)
 ):
     """
@@ -465,6 +474,7 @@ def submit_human_review_decision(
 def add_manual_particle(
     session_id: str,
     req: ManualParticleAddRequest,
+    _: None = Depends(verify_write_access),
     db: Session = Depends(get_db)
 ):
     """

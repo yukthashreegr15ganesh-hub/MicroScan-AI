@@ -1,10 +1,12 @@
-# Production Dockerfile for MicroScan AI FastAPI Backend (CPU-Optimized Inference)
+# Production Dockerfile for MicroScan AI FastAPI Backend
+# Dual-architecture compatible: linux/amd64 (x86_64) & linux/arm64 (aarch64 / OCI A1 Ampere)
 FROM python:3.10-slim
 
 # Prevent Python from writing .pyc files and enable unbuffered logging
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV YOLO_CONFIG_DIR=/tmp/.ultralytics
+ENV MPLCONFIGDIR=/tmp/.matplotlib
 
 # Install minimal system dependencies for OpenCV headless and container health checks
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -13,15 +15,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
+# Create non-root runtime user and writable volume/cache directories
+RUN groupadd -r -g 10001 microscan && \
+    useradd -r -g microscan -u 10001 -m -d /home/microscan microscan
+
 WORKDIR /app
 
-# Create necessary persistent, read-only model mount, and cache directories
-RUN mkdir -p /app/data /app/results /app/uploads /app/models/detector /app/models/classifier /app/reports /tmp/.ultralytics
+RUN mkdir -p /app/data /app/results /app/uploads /app/models/detector /app/models/classifier /app/reports /tmp/.ultralytics /tmp/.matplotlib && \
+    chown -R microscan:microscan /app /tmp/.ultralytics /tmp/.matplotlib
 
 # Copy dependency manifest first for Docker layer caching
 COPY backend/requirements.txt /app/requirements.txt
 
-# 1) Install CPU-only PyTorch & TorchVision first (avoids ~8 GB NVIDIA CUDA runtime wheels)
+# 1) Install CPU-only PyTorch 2.3.1 & TorchVision 0.18.1 from official PyTorch CPU index
+#    (resolves torch==2.3.1+cpu on x86_64 and manylinux_2_17_aarch64 on ARM64; zero CUDA wheels)
 # 2) Install remaining API & Ultralytics inference dependencies
 # 3) Deduplicate GUI opencv-python pulled transitively by ultralytics so only opencv-python-headless remains
 RUN pip install --no-cache-dir --upgrade pip && \
@@ -35,14 +42,18 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip uninstall -y opencv-python || true && \
     pip install --no-cache-dir --force-reinstall --no-deps "opencv-python-headless>=4.8.0"
 
-# Copy strictly required backend & ML inference source files (zero weights/datasets/tests)
-COPY backend/app /app/backend/app
-COPY ml/inference /app/ml/inference
-COPY ml/training/__init__.py /app/ml/training/__init__.py
-COPY ml/training/models.py /app/ml/training/models.py
+# Copy strictly required backend & ML inference source files with non-root ownership
+COPY --chown=microscan:microscan backend/app /app/backend/app
+COPY --chown=microscan:microscan ml/inference /app/ml/inference
+COPY --chown=microscan:microscan ml/training/__init__.py /app/ml/training/__init__.py
+COPY --chown=microscan:microscan ml/training/models.py /app/ml/training/models.py
+COPY --chown=microscan:microscan scripts/cleanup_storage.py /app/scripts/cleanup_storage.py
 
-# Expose standard FastAPI port
+# Drop root privileges
+USER microscan
+
+# Expose standard FastAPI port (bound privately on internal network or 127.0.0.1 in compose)
 EXPOSE 8000
 
-# Run uvicorn server in production mode
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Run single Uvicorn worker in production mode to preserve 2-4 GB RAM envelope
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

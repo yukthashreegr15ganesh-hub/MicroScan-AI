@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Waves, Activity, Microscope, BarChart3, Clock, Info, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Waves, Microscope, BarChart3, Clock, Info, KeyRound } from 'lucide-react';
 import axios from 'axios';
+import { getApiAuthToken, setApiAuthToken } from '../services/api';
 
 export default function Navbar({ activeTab, setActiveTab }) {
-  const [health, setHealth] = useState({ healthy: false, model: 'Loading...', detector: 'Loading...' });
+  const [health, setHealth] = useState({ healthy: false, model: 'Loading...', detector: 'Loading...', authRequired: false });
+  const [hasToken, setHasToken] = useState(() => Boolean(getApiAuthToken()));
 
   useEffect(() => {
     axios.get('/api/health')
@@ -11,13 +13,26 @@ export default function Navbar({ activeTab, setActiveTab }) {
         setHealth({
           healthy: res.data.status === 'healthy',
           model: res.data.classifier_model || res.data.model_name || 'EfficientNet-B0',
-          detector: res.data.particle_detector === 'loaded' ? (res.data.detector_model || 'YOLOv8s') : 'Offline'
+          detector: res.data.particle_detector === 'loaded' ? (res.data.detector_model || 'YOLOv8s') : 'Offline',
+          authRequired: Boolean(res.data.auth_required),
         });
       })
       .catch(() => {
-        setHealth({ healthy: false, model: 'Disconnected', detector: 'Disconnected' });
+        setHealth({ healthy: false, model: 'Disconnected', detector: 'Disconnected', authRequired: false });
       });
   }, []);
+
+  const handleConfigureKey = () => {
+    const current = getApiAuthToken();
+    const entered = window.prompt(
+      'Enter MicroScan AI Lab Access Key (leave blank to clear from this session):',
+      current
+    );
+    if (entered !== null) {
+      setApiAuthToken(entered);
+      setHasToken(Boolean(getApiAuthToken()));
+    }
+  };
 
   const navItems = [
     { id: 'home', label: 'Home', icon: Waves },
@@ -83,6 +98,24 @@ export default function Navbar({ activeTab, setActiveTab }) {
               <span className="text-slate-500">Detector:</span>
               <span className="text-slate-900 font-semibold">{health.detector}</span>
             </div>
+            {health.authRequired && (
+              <>
+                <div className="h-3 w-px bg-slate-200" />
+                <button
+                  type="button"
+                  onClick={handleConfigureKey}
+                  title="Configure Lab Access Key for inference endpoints"
+                  className={`flex items-center gap-1 px-2 py-0.5 rounded-full font-medium transition-colors ${
+                    hasToken
+                      ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                      : 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                  }`}
+                >
+                  <KeyRound className="w-3 h-3" />
+                  <span>{hasToken ? 'Key Set' : 'Lab Key'}</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

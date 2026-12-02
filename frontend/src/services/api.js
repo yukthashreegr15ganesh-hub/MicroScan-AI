@@ -1,5 +1,42 @@
 import axios from 'axios';
 
+const AUTH_STORAGE_KEY = 'microscan_api_token';
+
+export function getApiAuthToken() {
+  try {
+    return window.sessionStorage.getItem(AUTH_STORAGE_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setApiAuthToken(token) {
+  try {
+    const trimmed = (token || '').trim();
+    if (trimmed) {
+      window.sessionStorage.setItem(AUTH_STORAGE_KEY, trimmed);
+    } else {
+      window.sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+}
+
+function attachAuthToken(config) {
+  const token = getApiAuthToken();
+  if (token) {
+    config.headers = config.headers || {};
+    if (!config.headers['X-API-Key'] && !config.headers['Authorization']) {
+      config.headers['X-API-Key'] = token;
+    }
+  }
+  return config;
+}
+
+// Ensure direct axios calls across components also carry X-API-Key when configured
+axios.interceptors.request.use(attachAuthToken);
+
 // Create configured Axios instance
 const apiClient = axios.create({
   baseURL: '', // Uses Vite proxy in development (/api -> http://127.0.0.1:8000)
@@ -8,6 +45,8 @@ const apiClient = axios.create({
   },
   timeout: 60000, // 60s timeout for heavy image inference
 });
+
+apiClient.interceptors.request.use(attachAuthToken);
 
 /**
  * Perform particle-level detection using YOLOv8

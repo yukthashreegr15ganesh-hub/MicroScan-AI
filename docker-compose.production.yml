@@ -1,12 +1,10 @@
-version: '3.8'
-
 services:
   backend:
     build:
       context: .
       dockerfile: Dockerfile.backend
     container_name: microscan-backend
-    restart: always
+    restart: unless-stopped
     environment:
       - APP_ENV=production
       - DATABASE_URL=sqlite:////app/data/microscan.db
@@ -15,7 +13,11 @@ services:
       - DETECTOR_CHAMPION_PATH=/app/models/detector/phase7_yolov8s_champion.pt
       - DETECTOR_FALLBACK_PATH=/app/models/detector/phase2_5_best.pt
       - CLASSIFIER_CHECKPOINT_PATH=/app/models/classifier/best_model.pt
-      - ALLOWED_ORIGINS=http://localhost:80,http://localhost:5173
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:80,http://localhost:5173}
+      - REQUIRE_API_AUTH=${REQUIRE_API_AUTH:-false}
+      - API_AUTH_TOKEN=${API_AUTH_TOKEN:-}
+      - DISABLE_PUBLIC_DOCS=${DISABLE_PUBLIC_DOCS:-true}
+      - RESULTS_RETENTION_DAYS=${RESULTS_RETENTION_DAYS:-30}
     volumes:
       - microscan_db:/app/data
       - microscan_results:/app/results
@@ -24,21 +26,33 @@ services:
       - ./ml/saved_models:/app/models/classifier:ro
       - ./reports:/app/reports:ro
     ports:
-      - "8000:8000"
+      # Bound to loopback only; external traffic must route via reverse proxy (Nginx / Caddy)
+      - "127.0.0.1:8000:8000"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
+      start_period: 30s
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: microscan-frontend
-    restart: always
+    restart: unless-stopped
     ports:
       - "80:80"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     depends_on:
       backend:
         condition: service_healthy
